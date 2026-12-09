@@ -106,7 +106,7 @@ for (const g of guides) { write(g.path + 'index.html', guidePage(g)); urls.push(
 
 // Support files
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => '  <url><loc>' + SITE + u + '</loc></url>').join('\n') + '\n</urlset>\n');
-write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n');
+write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: ' + BASE + 'src/\n\nSitemap: ' + SITE + 'sitemap.xml\n');
 write('.nojekyll', '');
 write('404.html', guidePage({ title: 'Page not found', desc: 'That page does not exist.', path: '404.html', date: guides[0].date, body: '<p>That page does not exist. The rotation generator and the ready-made charts are on the home page.</p>' }));
 write('llms.txt', '# Mahjong Table Rotation\n\n> A free web tool that builds seating rotation charts for mahjong and mah jongg groups, clubs and small tournaments. It runs in the browser, needs no account and stores nothing.\n\n## Tool\n- [Rotation generator](' + SITE + '): enter players and rounds; choose between mixing everyone or the East-stays tournament movement; tables of three or sit-outs for uneven groups; print by round, by player, or as player cards.\n\n## Guides\n' + guides.filter((g) => g.path !== 'guides/').map((g) => '- [' + g.title + '](' + SITE + g.path + '): ' + g.desc).join('\n') + '\n\n## Ready-made charts\n' + PRESETS.map(([p, r]) => '- [' + p + ' players, ' + r + ' rounds](' + SITE + 'charts/' + slug(p, r) + '/)').join('\n') + '\n');
