@@ -8,8 +8,13 @@ const ORIGIN = process.argv[3] || 'https://chenzhu511.github.io';
 const BASE = process.argv[4] || '/seating/';
 const SITE = ORIGIN + BASE;
 const UMAMI_ID = process.env.UMAMI_ID || '';
-const ANALYTICS = UMAMI_ID ? '<script defer src="https://cloud.umami.is/script.js" data-website-id="' + UMAMI_ID + '" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>' : '';
-const PRIVACY_LINE = UMAMI_ID ? 'Your player list never leaves your browser. The site counts visits and which chart sizes get made, without cookies.' : 'It does not store your player list.';
+const GA_ID = process.env.GA_ID || '';
+// Google Analytics: analytics only, no advertising signals, no cookies for visitors in Europe, and the address sent never includes names.
+const EU = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+const GA_SNIPPET = GA_ID ? '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:' + JSON.stringify(EU) + '});gtag("js",new Date());gtag("config","' + GA_ID + '",{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname});</script>' : '';
+const ANALYTICS = GA_SNIPPET || (UMAMI_ID ? '<script defer src="https://cloud.umami.is/script.js" data-website-id="' + UMAMI_ID + '" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>' : '');
+const COUNTING = !!(GA_ID || UMAMI_ID);
+const PRIVACY_LINE = GA_ID ? 'Your player list never leaves your browser. The site uses Google Analytics to count visits and which chart sizes get made; names are never included.' : UMAMI_ID ? 'Your player list never leaves your browser. The site counts visits and which chart sizes get made, without cookies.' : 'It does not store your player list.';
 const { esc, plural } = view;
 
 const coreSrc = fs.readFileSync(path.join(__dirname, 'core.js'), 'utf8').replace(/if \(typeof module[^\n]*\n?/, '');
@@ -32,7 +37,7 @@ const FAQ = [
   ['What is the tournament movement?', 'A common way to run American mah jongg tournaments. Whoever starts as East stays at the same table all day. After each round South moves down one table, North moves up one and West moves up two. Players can follow it without a chart, but at some table counts it puts the same people together again. The page tells you how many repeats it causes for your numbers.'],
   ['What are E, S, W and N?', 'Starting seats: East, South, West and North. When you mix everyone, the chart also spreads the seats around so the same person is not East every round.'],
   ['Does it work for other games?', 'Yes. Change the seats per table for bridge, euchre, canasta, bunco, board game nights or any mixer where people move between tables.'],
-  ['Is my list of names stored anywhere?', 'No. The names stay in your browser and are never sent to a server. If you copy a link to share a chart, the names travel inside that link, in the part after the # sign, which browsers do not send to websites.' + (UMAMI_ID ? ' The site does count visits and which chart sizes get made, without cookies and without names.' : '')],
+  ['Is my list of names stored anywhere?', 'No. The names stay in your browser and are never sent to a server. If you copy a link to share a chart, the names travel inside that link, in the part after the # sign, which browsers do not send to websites.' + (GA_ID ? ' The site does use Google Analytics to count visits and which chart sizes get made. Names are never part of that.' : UMAMI_ID ? ' The site does count visits and which chart sizes get made, without cookies and without names.' : '')],
 ];
 const faqHtml = '<h2>Questions</h2><dl>' + FAQ.map(([q, a]) => '<dt>' + esc(q) + '</dt><dd>' + esc(a) + '</dd>').join('') + '</dl>';
 

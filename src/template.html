@@ -173,7 +173,7 @@ footer{margin-top:40px;font-size:.9rem;color:var(--muted)}
   const INIT = {{INIT}};
   const $ = (id) => document.getElementById(id);
   let state = { seed: INIT.seed || 1, view: 'round', sched: null, names: [] };
-  function track(n, d){ try { if (window.umami) window.umami.track(n, d); } catch (e) {} }
+  function track(n, d){ try { if (window.gtag) window.gtag('event', n, d || {}); else if (window.umami) window.umami.track(n, d); } catch (e) {} }
   function readNames(){ return $('names').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 400); }
   function nameOf(i){ return state.names[i] || ('Player ' + (i + 1)); }
 
