@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 player mahjong rotation chart: 5 tables, 5 rounds</title>
+<meta name="claude:search" content="A free seating rotation generator for mahjong clubs, mah jongg groups and small tournaments. Enter the number of players and rounds and it builds a round-by-round chart of who sits at which table, keeping repeat pairings low, with tables of three or fair sit-outs when the group does not divide by four. Charts can be viewed by round, by player or as printable player cards. Also called a table rotation chart, round robin seating or mixer schedule.">
+<meta name="description" content="Printable seating rotation for 20 mahjong players over 5 rounds (5 tables). Nobody plays with the same person twice. Free, with player cards.">
+<link rel="canonical" href="https://chenzhu511.github.io/seating/charts/20-players-5-rounds/">
+<meta property="og:title" content="20 player mahjong rotation chart: 5 tables, 5 rounds">
+<meta property="og:description" content="Printable seating rotation for 20 mahjong players over 5 rounds (5 tables). Nobody plays with the same person twice. Free, with player cards.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chenzhu511.github.io/seating/charts/20-players-5-rounds/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"20 player mahjong rotation chart: 5 tables, 5 rounds","url":"https://chenzhu511.github.io/seating/charts/20-players-5-rounds/","isPartOf":{"@type":"WebSite","name":"Mahjong Table Rotation","url":"https://chenzhu511.github.io/seating/"}}</script>
+<style>
+/* Plan: quiet paper-and-felt look. One green accent, large readable type, charts that print cleanly. */
+:root{--bg:#f6f4ee;--card:#fffdf8;--ink:#1f2a24;--muted:#56635b;--line:#d9d4c6;--accent:#1c6646;--accent-ink:#fff;--soft:#e4eee7;--warn:#7a4f00}
+@media (prefers-color-scheme:dark){:root{--bg:#141a17;--card:#1b2320;--ink:#e9efe9;--muted:#a3b3a9;--line:#2c3833;--accent:#5cbd91;--accent-ink:#0d1512;--soft:#22302a;--warn:#e3b55f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px 16px 64px}
+h1{font-size:1.75rem;line-height:1.2;margin:.5em 0 .3em}
+h2{font-size:1.3rem;margin:1.7em 0 .5em}
+p{margin:.5em 0} a{color:var(--accent)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+.no-screen{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.95rem;flex-wrap:wrap}
+.top a{text-decoration:none;font-weight:600}
+.top nav a{font-weight:400;margin-left:14px}
+.lede{font-size:1.08rem;max-width:64ch}
+</style>
+<div class="top no-print"><a href="/seating/">Mahjong Table Rotation</a><nav><a href="/seating/#charts">Ready-made charts</a><a href="/seating/guides/">Guides</a></nav></div>
+<header>
+  <h1>20 player mahjong rotation chart, 5 rounds</h1>
+  <p class="lede">A ready-to-print seating chart for 20 players at 5 tables over 5 rounds. Nobody plays with the same person twice.</p>
+</header>
+
+<style>
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:4px}
+input[type=number],input[type=text],textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:12px 18px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.hint{font-size:.9rem;color:var(--muted)}
+details summary{cursor:pointer;color:var(--accent);margin-top:12px}
+</style>
+<section class="panel no-print" aria-label="Event details">
+  <form id="f">
+    <div class="grid">
+      <div><label for="players">Players</label><input id="players" type="number" min="4" max="400" value="16" inputmode="numeric"></div>
+      <div><label for="rounds">Rounds</label><input id="rounds" type="number" min="1" max="30" value="4" inputmode="numeric"></div>
+      <div><label for="seats">Seats per table</label><input id="seats" type="number" min="2" max="8" value="4" inputmode="numeric"></div>
+    </div>
+    <div class="grid2">
+      <div><label for="method">How to rotate</label>
+        <select id="method">
+          <option value="mix">Mix everyone (fewest repeat pairings)</option>
+          <option value="movement">Tournament movement (East stays, South down 1, North up 1, West up 2)</option>
+        </select></div>
+      <div><label for="uneven">If players don't fill every table</label>
+        <select id="uneven">
+          <option value="small">Use some tables of three, nobody waits</option>
+          <option value="sitout">Keep full tables, take turns sitting out</option>
+        </select></div>
+    </div>
+    <details>
+      <summary>Add player names (optional)</summary>
+      <label for="names" style="margin-top:8px">One name per line. Leave blank to use Player 1, Player 2…</label>
+      <textarea id="names" placeholder="Alice&#10;Ben&#10;Carmen"></textarea>
+      <p class="hint">If you list names, the number of names sets the number of players. Names stay in your browser.</p>
+    </details>
+    <div class="row">
+      <button class="btn" type="submit">Make the chart</button>
+      <button class="btn ghost" type="button" id="reshuffle">Shuffle again</button>
+      <span class="hint" id="formnote"></span>
+    </div>
+  </form>
+</section>
+
+<style>
+.summary{margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:.5em 0}
+.chip{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.note{color:var(--warn)}
+.tabs{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap;align-items:center}
+.tab{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px 14px}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.find{margin-left:auto;max-width:230px}
+</style>
+<section class="summary" id="summary" aria-live="polite"><div class="chips"><span class="chip">5 tables</span><span class="chip">5 rounds</span><span class="chip">nobody sits out</span></div><p class="">Nobody plays with the same person twice.</p></section>
+<div class="tabs no-print" id="tabs">
+  <button class="tab" type="button" data-view="round" aria-pressed="true">By round</button>
+  <button class="tab" type="button" data-view="player" aria-pressed="false">By player</button>
+  <button class="tab" type="button" data-view="cards" aria-pressed="false">Player cards</button>
+  <button class="btn ghost" type="button" id="print">Print</button>
+  <button class="btn ghost" type="button" id="copy">Copy link</button>
+  <input class="find" id="find" type="text" placeholder="Find a player" aria-label="Find a player">
+</div>
+<p class="hint no-print" id="actionnote"></p>
+
+<style>
+.round{margin-top:18px;break-inside:avoid}
+.round h3{margin:0 0 8px;font-size:1.1rem}
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;break-inside:avoid}
+.tbl h4{margin:0 0 6px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tbl ul{list-style:none;margin:0;padding:0}
+.tbl li{display:flex;gap:8px;padding:2px 0}
+.wind{width:1.4em;font-weight:700;color:var(--accent)}
+.hit{background:var(--soft);border-radius:4px;font-weight:700}
+.byes{margin-top:8px;color:var(--muted)}
+.scroller{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:12px}
+table.pv{border-collapse:collapse;width:100%;font-size:.95rem}
+table.pv th,table.pv td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.pv th{font-size:.82rem;color:var(--muted)}
+table.pv tr.hide{display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.card{background:var(--card);border:1px dashed var(--muted);border-radius:8px;padding:10px 12px;break-inside:avoid}
+.cname{font-weight:700;font-size:1.05rem;margin-bottom:4px}
+.card ol{margin:0;padding-left:1.3em}
+</style>
+<section id="out"><div class="round"><h3>Round 1</h3><div class="tables"><div class="tbl"><h4>Table 1</h4><ul><li><span class="wind" title="East">E</span><span>Player 7</span></li><li><span class="wind" title="South">S</span><span>Player 11</span></li><li><span class="wind" title="West">W</span><span>Player 16</span></li><li><span class="wind" title="North">N</span><span>Player 19</span></li></ul></div><div class="tbl"><h4>Table 2</h4><ul><li><span class="wind" title="East">E</span><span>Player 8</span></li><li><span class="wind" title="South">S</span><span>Player 1</span></li><li><span class="wind" title="West">W</span><span>Player 13</span></li><li><span class="wind" title="North">N</span><span>Player 4</span></li></ul></div><div class="tbl"><h4>Table 3</h4><ul><li><span class="wind" title="East">E</span><span>Player 20</span></li><li><span class="wind" title="South">S</span><span>Player 5</span></li><li><span class="wind" title="West">W</span><span>Player 17</span></li><li><span class="wind" title="North">N</span><span>Player 2</span></li></ul></div><div class="tbl"><h4>Table 4</h4><ul><li><span class="wind" title="East">E</span><span>Player 6</span></li><li><span class="wind" title="South">S</span><span>Player 9</span></li><li><span class="wind" title="West">W</span><span>Player 10</span></li><li><span class="wind" title="North">N</span><span>Player 12</span></li></ul></div><div class="tbl"><h4>Table 5</h4><ul><li><span class="wind" title="East">E</span><span>Player 18</span></li><li><span class="wind" title="South">S</span><span>Player 14</span></li><li><span class="wind" title="West">W</span><span>Player 15</span></li><li><span class="wind" title="North">N</span><span>Player 3</span></li></ul></div></div></div><div class="round"><h3>Round 2</h3><div class="tables"><div class="tbl"><h4>Table 1</h4><ul><li><span class="wind" title="East">E</span><span>Player 5</span></li><li><span class="wind" title="South">S</span><span>Player 6</span></li><li><span class="wind" title="West">W</span><span>Player 18</span></li><li><span class="wind" title="North">N</span><span>Player 13</span></li></ul></div><div class="tbl"><h4>Table 2</h4><ul><li><span class="wind" title="East">E</span><span>Player 17</span></li><li><span class="wind" title="South">S</span><span>Player 10</span></li><li><span class="wind" title="West">W</span><span>Player 1</span></li><li><span class="wind" title="North">N</span><span>Player 16</span></li></ul></div><div class="tbl"><h4>Table 3</h4><ul><li><span class="wind" title="East">E</span><span>Player 9</span></li><li><span class="wind" title="South">S</span><span>Player 8</span></li><li><span class="wind" title="West">W</span><span>Player 7</span></li><li><span class="wind" title="North">N</span><span>Player 14</span></li></ul></div><div class="tbl"><h4>Table 4</h4><ul><li><span class="wind" title="East">E</span><span>Player 11</span></li><li><span class="wind" title="South">S</span><span>Player 3</span></li><li><span class="wind" title="West">W</span><span>Player 12</span></li><li><span class="wind" title="North">N</span><span>Player 20</span></li></ul></div><div class="tbl"><h4>Table 5</h4><ul><li><span class="wind" title="East">E</span><span>Player 19</span></li><li><span class="wind" title="South">S</span><span>Player 2</span></li><li><span class="wind" title="West">W</span><span>Player 4</span></li><li><span class="wind" title="North">N</span><span>Player 15</span></li></ul></div></div></div><div class="round"><h3>Round 3</h3><div class="tables"><div class="tbl"><h4>Table 1</h4><ul><li><span class="wind" title="East">E</span><span>Player 12</span></li><li><span class="wind" title="South">S</span><span>Player 7</span></li><li><span class="wind" title="West">W</span><span>Player 2</span></li><li><span class="wind" title="North">N</span><span>Player 18</span></li></ul></div><div class="tbl"><h4>Table 2</h4><ul><li><span class="wind" title="East">E</span><span>Player 8</span></li><li><span class="wind" title="South">S</span><span>Player 17</span></li><li><span class="wind" title="West">W</span><span>Player 19</span></li><li><span class="wind" title="North">N</span><span>Player 6</span></li></ul></div><div class="tbl"><h4>Table 3</h4><ul><li><span class="wind" title="East">E</span><span>Player 10</span></li><li><span class="wind" title="South">S</span><span>Player 13</span></li><li><span class="wind" title="West">W</span><span>Player 14</span></li><li><span class="wind" title="North">N</span><span>Player 11</span></li></ul></div><div class="tbl"><h4>Table 4</h4><ul><li><span class="wind" title="East">E</span><span>Player 16</span></li><li><span class="wind" title="South">S</span><span>Player 4</span></li><li><span class="wind" title="West">W</span><span>Player 3</span></li><li><span class="wind" title="North">N</span><span>Player 5</span></li></ul></div><div class="tbl"><h4>Table 5</h4><ul><li><span class="wind" title="East">E</span><span>Player 1</span></li><li><span class="wind" title="South">S</span><span>Player 15</span></li><li><span class="wind" title="West">W</span><span>Player 20</span></li><li><span class="wind" title="North">N</span><span>Player 9</span></li></ul></div></div></div><div class="round"><h3>Round 4</h3><div class="tables"><div class="tbl"><h4>Table 1</h4><ul><li><span class="wind" title="East">E</span><span>Player 18</span></li><li><span class="wind" title="South">S</span><span>Player 20</span></li><li><span class="wind" title="West">W</span><span>Player 8</span></li><li><span class="wind" title="North">N</span><span>Player 16</span></li></ul></div><div class="tbl"><h4>Table 2</h4><ul><li><span class="wind" title="East">E</span><span>Player 15</span></li><li><span class="wind" title="South">S</span><span>Player 7</span></li><li><span class="wind" title="West">W</span><span>Player 5</span></li><li><span class="wind" title="North">N</span><span>Player 10</span></li></ul></div><div class="tbl"><h4>Table 3</h4><ul><li><span class="wind" title="East">E</span><span>Player 13</span></li><li><span class="wind" title="South">S</span><span>Player 19</span></li><li><span class="wind" title="West">W</span><span>Player 9</span></li><li><span class="wind" title="North">N</span><span>Player 3</span></li></ul></div><div class="tbl"><h4>Table 4</h4><ul><li><span class="wind" title="East">E</span><span>Player 4</span></li><li><span class="wind" title="South">S</span><span>Player 12</span></li><li><span class="wind" title="West">W</span><span>Player 14</span></li><li><span class="wind" title="North">N</span><span>Player 17</span></li></ul></div><div class="tbl"><h4>Table 5</h4><ul><li><span class="wind" title="East">E</span><span>Player 2</span></li><li><span class="wind" title="South">S</span><span>Player 6</span></li><li><span class="wind" title="West">W</span><span>Player 11</span></li><li><span class="wind" title="North">N</span><span>Player 1</span></li></ul></div></div></div><div class="round"><h3>Round 5</h3><div class="tables"><div class="tbl"><h4>Table 1</h4><ul><li><span class="wind" title="East">E</span><span>Player 4</span></li><li><span class="wind" title="South">S</span><span>Player 20</span></li><li><span class="wind" title="West">W</span><span>Player 6</span></li><li><span class="wind" title="North">N</span><span>Player 7</span></li></ul></div><div class="tbl"><h4>Table 2</h4><ul><li><span class="wind" title="East">E</span><span>Player 14</span></li><li><span class="wind" title="South">S</span><span>Player 19</span></li><li><span class="wind" title="West">W</span><span>Player 1</span></li><li><span class="wind" title="North">N</span><span>Player 5</span></li></ul></div><div class="tbl"><h4>Table 3</h4><ul><li><span class="wind" title="East">E</span><span>Player 13</span></li><li><span class="wind" title="South">S</span><span>Player 16</span></li><li><span class="wind" title="West">W</span><span>Player 12</span></li><li><span class="wind" title="North">N</span><span>Player 15</span></li></ul></div><div class="tbl"><h4>Table 4</h4><ul><li><span class="wind" title="East">E</span><span>Player 11</span></li><li><span class="wind" title="South">S</span><span>Player 18</span></li><li><span class="wind" title="West">W</span><span>Player 17</span></li><li><span class="wind" title="North">N</span><span>Player 9</span></li></ul></div><div class="tbl"><h4>Table 5</h4><ul><li><span class="wind" title="East">E</span><span>Player 3</span></li><li><span class="wind" title="South">S</span><span>Player 10</span></li><li><span class="wind" title="West">W</span><span>Player 2</span></li><li><span class="wind" title="North">N</span><span>Player 8</span></li></ul></div></div></div></section>
+
+<style>
+.prose{max-width:68ch}
+.prose h2{margin-top:2em}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.preset{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);text-decoration:none;font-size:.95rem}
+.faq dt{font-weight:700;margin-top:1em}
+.faq dd{margin:.3em 0 0;max-width:68ch}
+footer{margin-top:40px;font-size:.9rem;color:var(--muted)}
+@media print{
+  .no-print{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  main{max-width:none;padding:0}
+  .tbl,.scroller,.card{border-color:#777;background:#fff}
+  .lede{display:none}
+  .cards{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+<section class="prose no-print"><h2>About this chart</h2><p>20 players, 5 tables, 5 rounds. Nobody plays with the same person twice.</p><p>For comparison, the usual tournament movement (East stays, South down one table, North up one, West up two) over the same 5 rounds also avoids every repeat at this size, so either method works. Choose "Tournament movement" above to see it.</p><p>Change the numbers above to fit your event, or add your players' names and the chart will use them.</p></section>
+
+<section class="no-print" id="charts">
+  <h2>Ready-made charts</h2>
+  <p class="hint">Pick a size to open a chart you can print straight away.</p>
+  <div class="presets"><a class="preset" href="/seating/charts/8-players-3-rounds/">8 players · 3 rounds</a><a class="preset" href="/seating/charts/10-players-3-rounds/">10 players · 3 rounds</a><a class="preset" href="/seating/charts/11-players-3-rounds/">11 players · 3 rounds</a><a class="preset" href="/seating/charts/12-players-3-rounds/">12 players · 3 rounds</a><a class="preset" href="/seating/charts/12-players-4-rounds/">12 players · 4 rounds</a><a class="preset" href="/seating/charts/13-players-4-rounds/">13 players · 4 rounds</a><a class="preset" href="/seating/charts/14-players-4-rounds/">14 players · 4 rounds</a><a class="preset" href="/seating/charts/15-players-4-rounds/">15 players · 4 rounds</a><a class="preset" href="/seating/charts/16-players-4-rounds/">16 players · 4 rounds</a><a class="preset" href="/seating/charts/16-players-5-rounds/">16 players · 5 rounds</a><a class="preset" href="/seating/charts/20-players-4-rounds/">20 players · 4 rounds</a><a class="preset" href="/seating/charts/20-players-5-rounds/">20 players · 5 rounds</a><a class="preset" href="/seating/charts/24-players-4-rounds/">24 players · 4 rounds</a><a class="preset" href="/seating/charts/24-players-6-rounds/">24 players · 6 rounds</a><a class="preset" href="/seating/charts/28-players-5-rounds/">28 players · 5 rounds</a><a class="preset" href="/seating/charts/28-players-6-rounds/">28 players · 6 rounds</a><a class="preset" href="/seating/charts/32-players-4-rounds/">32 players · 4 rounds</a><a class="preset" href="/seating/charts/32-players-6-rounds/">32 players · 6 rounds</a><a class="preset" href="/seating/charts/40-players-6-rounds/">40 players · 6 rounds</a><a class="preset" href="/seating/charts/48-players-6-rounds/">48 players · 6 rounds</a><a class="preset" href="/seating/charts/64-players-8-rounds/">64 players · 8 rounds</a></div>
+</section>
+
+<section class="no-print faq prose"></section>
+
+<footer class="no-print">A free tool for mahjong and mah jongg groups. It does not store your player list. Scoring and standings are not built yet.</footer>
+</main>
+
+<script>
+// Seating rotation core. Pure functions, no DOM. Shared by the page, the build script and the tests.
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, rnd) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function perms(n) {
+  const out = [];
+  const rec = (cur, rest) => {
+    if (!rest.length) { out.push(cur); return; }
+    for (let i = 0; i < rest.length; i++) rec(cur.concat(rest[i]), rest.slice(0, i).concat(rest.slice(i + 1)));
+  };
+  rec([], Array.from({ length: n }, (_, i) => i));
+  return out;
+}
+const PERMS = { 3: perms(3), 4: perms(4) };
+
+// Table sizes for N players with S seats. uneven: 'small' = some tables of S-1 so nobody waits, 'sitout' = full tables, extras wait.
+function tableSizes(N, S, uneven) {
+  const rem = N % S;
+  if (rem === 0) return { sizes: Array(N / S).fill(S), byes: 0, usedSmall: false };
+  if (uneven === 'small' && S >= 3) {
+    const b = (S - rem) % S;               // tables with S-1 seats
+    const a = (N - b * (S - 1)) / S;        // full tables
+    if (a >= 0 && Number.isInteger(a)) return { sizes: Array(a).fill(S).concat(Array(b).fill(S - 1)), byes: 0, usedSmall: true };
+  }
+  const T = Math.max(1, Math.floor(N / S));
+  return { sizes: Array(T).fill(S), byes: N - T * S, usedSmall: false };
+}
+
+function computeStats(N, rounds) {
+  const meet = Array.from({ length: N }, () => new Int16Array(N));
+  const bye = new Int16Array(N);
+  for (const rd of rounds) {
+    for (const tb of rd.tables) for (let i = 0; i < tb.length; i++) for (let j = i + 1; j < tb.length; j++) { meet[tb[i]][tb[j]]++; meet[tb[j]][tb[i]]++; }
+    for (const p of rd.byes) bye[p]++;
+  }
+  let maxMeet = 0, repeatPairs = 0, metPairs = 0, minBye = Infinity, maxBye = 0;
+  for (let i = 0; i < N; i++) {
+    for (let j = i + 1; j < N; j++) { const m = meet[i][j]; if (m > 0) metPairs++; if (m > 1) repeatPairs++; if (m > maxMeet) maxMeet = m; }
+    if (bye[i] < minBye) minBye = bye[i]; if (bye[i] > maxBye) maxBye = bye[i];
+  }
+  return { maxMeet, repeatPairs, metPairs, totalPairs: (N * (N - 1)) / 2, minBye, maxBye };
+}
+
+// Classic American tournament movement: East stays, South down one table, North up one, West up two.
+function movementSchedule(N, R, rnd) {
+  const T = N / 4;
+  const order = shuffle(Array.from({ length: N }, (_, i) => i), rnd);
+  const start = [];
+  for (let t = 0; t < T; t++) start.push(order.slice(t * 4, t * 4 + 4)); // [E,S,W,N]
+  const mod = (x) => ((x % T) + T) % T;
+  const rounds = [];
+  for (let r = 0; r < R; r++) {
+    const tables = [];
+    for (let u = 0; u < T; u++) tables.push([start[u][0], start[mod(u + r)][1], start[mod(u - 2 * r)][2], start[mod(u - r)][3]]);
+    rounds.push({ tables, byes: [] });
+  }
+  return rounds;
+}
+
+// opts: {players, seats, rounds, seed, uneven:'small'|'sitout', method:'mix'|'movement'}
+function generateSchedule(opts) {
+  const N = Math.max(2, Math.min(400, Math.floor(opts.players)));
+  const S = Math.min(8, Math.max(2, Math.floor(opts.seats || 4)));
+  const R = Math.max(1, Math.min(30, Math.floor(opts.rounds)));
+  const rnd = mulberry32(opts.seed >>> 0);
+  const plan = tableSizes(N, S, opts.uneven || 'small');
+  const sizes = plan.sizes, T = sizes.length, nByes = plan.byes;
+  let method = opts.method === 'movement' ? 'movement' : 'mix';
+  let fallback = false;
+  if (method === 'movement' && !(S === 4 && N % 4 === 0 && T >= 2)) { method = 'mix'; fallback = true; }
+
+  let rounds;
+  if (method === 'movement') {
+    rounds = movementSchedule(N, R, rnd);
+  } else {
+    const meet = Array.from({ length: N }, () => new Int16Array(N));
+    const byeCount = new Int16Array(N);
+    const seatCount = Array.from({ length: N }, () => new Int16Array(8));
+    rounds = [];
+    const pairCost = (a, b) => { const m = meet[a][b]; return m * m * 4 + m; };
+    const tableCost = (tb) => { let c = 0; for (let i = 0; i < tb.length; i++) for (let j = i + 1; j < tb.length; j++) c += pairCost(tb[i], tb[j]); return c; };
+    const costAgainst = (p, tb, skip) => { let c = 0; for (let i = 0; i < tb.length; i++) if (i !== skip) c += pairCost(p, tb[i]); return c; };
+    const seated = N - nByes;
+
+    for (let r = 0; r < R; r++) {
+      const order = shuffle(Array.from({ length: N }, (_, i) => i), rnd);
+      order.sort((a, b) => byeCount[a] - byeCount[b]);
+      const byes = order.slice(0, nByes).sort((a, b) => a - b);
+      const active = order.slice(nByes);
+      let best = null, bestCost = Infinity;
+      const restarts = r === 0 ? 1 : (N <= 40 ? 60 : N <= 100 ? 25 : 10);
+      for (let k = 0; k < restarts && bestCost > 0; k++) {
+        const pool = shuffle(active.slice(), rnd);
+        const tbs = []; let at = 0;
+        for (let t = 0; t < T; t++) { tbs.push(pool.slice(at, at + sizes[t])); at += sizes[t]; }
+        let cost = 0; for (const tb of tbs) cost += tableCost(tb);
+        let stale = 0; const limit = 40 * seated;
+        while (T >= 2 && cost > 0 && stale < limit) {
+          const t1 = Math.floor(rnd() * T);
+          let t2 = Math.floor(rnd() * (T - 1)); if (t2 >= t1) t2++;
+          const i1 = Math.floor(rnd() * tbs[t1].length), i2 = Math.floor(rnd() * tbs[t2].length);
+          const a = tbs[t1][i1], b = tbs[t2][i2];
+          const before = costAgainst(a, tbs[t1], i1) + costAgainst(b, tbs[t2], i2);
+          const after = costAgainst(b, tbs[t1], i1) + costAgainst(a, tbs[t2], i2);
+          if (after < before || (after === before && rnd() < 0.3)) {
+            tbs[t1][i1] = b; tbs[t2][i2] = a;
+            if (after < before) { cost += after - before; stale = 0; } else stale++;
+          } else stale++;
+        }
+        if (cost < bestCost) { bestCost = cost; best = tbs.map((tb) => tb.slice()); }
+      }
+      for (const tb of best) for (let i = 0; i < tb.length; i++) for (let j = i + 1; j < tb.length; j++) { meet[tb[i]][tb[j]]++; meet[tb[j]][tb[i]]++; }
+      for (const p of byes) byeCount[p]++;
+      rounds.push({ tables: best, byes });
+    }
+
+    // Improve the whole schedule: swap two players at different tables in the same round
+    // whenever that lowers repeat meetings overall.
+    if (T >= 2 && R >= 2) {
+      let repeats = 0;
+      for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) if (meet[i][j] > 1) repeats += meet[i][j] - 1;
+      const iters = Math.min(400000, 6000 * seated);
+      let temp = 0.6;
+      for (let it = 0; it < iters && repeats > 0; it++) {
+        if (it % 2000 === 0) temp *= 0.97;
+        const rd = rounds[Math.floor(rnd() * R)].tables;
+        const t1 = Math.floor(rnd() * T);
+        let t2 = Math.floor(rnd() * (T - 1)); if (t2 >= t1) t2++;
+        const A = rd[t1], B = rd[t2];
+        const i1 = Math.floor(rnd() * A.length), i2 = Math.floor(rnd() * B.length);
+        const a = A[i1], b = B[i2];
+        let delta = 0, dRep = 0;
+        for (let k = 0; k < A.length; k++) if (k !== i1) { const x = A[k]; const m1 = meet[a][x], m2 = meet[b][x]; delta += -(2 * m1 - 1) + (2 * m2 + 1); if (m1 > 1) dRep--; if (m2 >= 1) dRep++; }
+        for (let k = 0; k < B.length; k++) if (k !== i2) { const y = B[k]; const m1 = meet[b][y], m2 = meet[a][y]; delta += -(2 * m1 - 1) + (2 * m2 + 1); if (m1 > 1) dRep--; if (m2 >= 1) dRep++; }
+        if (delta < 0 || (delta === 0 && rnd() < 0.5) || (delta > 0 && rnd() < Math.exp(-delta / temp) * 0.2)) {
+          for (let k = 0; k < A.length; k++) if (k !== i1) { const x = A[k]; meet[a][x]--; meet[x][a]--; meet[b][x]++; meet[x][b]++; }
+          for (let k = 0; k < B.length; k++) if (k !== i2) { const y = B[k]; meet[b][y]--; meet[y][b]--; meet[a][y]++; meet[y][a]++; }
+          A[i1] = b; B[i2] = a; repeats += dRep;
+        }
+      }
+    }
+
+    // Seat order inside each table: spread starting seats (winds) fairly over the event.
+    for (let r = 0; r < R; r++) {
+      const tbs = rounds[r].tables;
+      for (let t = 0; t < T; t++) {
+        const tb = tbs[t], P = PERMS[tb.length];
+        if (P && S === 4) {
+          let bp = null, bc = Infinity;
+          for (const p of P) { let c = 0; for (let pos = 0; pos < tb.length; pos++) { const n = seatCount[tb[p[pos]]][pos]; c += n * n + n; } if (c < bc) { bc = c; bp = p; } }
+          tbs[t] = bp.map((idx) => tb[idx]);
+        }
+        tbs[t].forEach((p, pos) => { seatCount[p][pos]++; });
+      }
+    }
+  }
+
+  return {
+    players: N, seats: S, tables: T, sizes, roundsCount: R, byesPerRound: nByes, usedSmall: plan.usedSmall,
+    method, fallback, rounds, stats: computeStats(N, rounds),
+  };
+}
+
+
+// Pure HTML-string renderers, shared by the page and the build script.
+const WINDS = ['E', 'S', 'W', 'N'];
+const WIND_NAMES = ['East', 'South', 'West', 'North'];
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+function describe(s) {
+  const st = s.stats;
+  const full = s.sizes.filter((x) => x === s.seats).length, small = s.sizes.length - full;
+  const chips = [];
+  if (small) chips.push(plural(full, 'table', 'tables') + ' of ' + s.seats + ', ' + plural(small, 'table', 'tables') + ' of ' + (s.seats - 1));
+  else chips.push(plural(s.tables, 'table', 'tables'));
+  chips.push(plural(s.roundsCount, 'round', 'rounds'));
+  chips.push(s.byesPerRound ? s.byesPerRound + ' sit out each round' : 'nobody sits out');
+  let verdict, warn = false;
+  if (s.tables === 1) verdict = 'With one table, everyone at it plays together every round.';
+  else if (st.repeatPairs === 0) verdict = 'Nobody plays with the same person twice.';
+  else { warn = true; verdict = plural(st.repeatPairs, 'pair plays', 'pairs play') + ' together more than once, and no pair more than ' + st.maxMeet + ' times.'; }
+  return { chips, verdict, warn };
+}
+
+function renderByRound(s, nameOf, match) {
+  const useWinds = s.seats === 4;
+  let html = '';
+  s.rounds.forEach((rd, r) => {
+    html += '<div class="round"><h3>Round ' + (r + 1) + '</h3><div class="tables">';
+    rd.tables.forEach((tb, t) => {
+      html += '<div class="tbl"><h4>Table ' + (t + 1) + '</h4><ul>';
+      tb.forEach((p, pos) => {
+        html += '<li' + (match && match(p) ? ' class="hit"' : '') + '>' + (useWinds ? '<span class="wind" title="' + WIND_NAMES[pos] + '">' + WINDS[pos] + '</span>' : '') + '<span>' + esc(nameOf(p)) + '</span></li>';
+      });
+      html += '</ul></div>';
+    });
+    html += '</div>';
+    if (rd.byes.length) html += '<p class="byes">Sitting out: ' + rd.byes.map((p) => esc(nameOf(p))).join(', ') + '</p>';
+    html += '</div>';
+  });
+  return html;
+}
+
+function whereTable(s, long) {
+  const useWinds = s.seats === 4;
+  const where = Array.from({ length: s.players }, () => []);
+  s.rounds.forEach((rd, r) => {
+    rd.tables.forEach((tb, t) => tb.forEach((p, pos) => { where[p][r] = 'Table ' + (t + 1) + (useWinds ? (long ? ', ' + WIND_NAMES[pos] : ' · ' + WINDS[pos]) : ''); }));
+    rd.byes.forEach((p) => { where[p][r] = 'sits out'; });
+  });
+  return where;
+}
+
+function renderByPlayer(s, nameOf, match, q) {
+  const where = whereTable(s, false);
+  let html = '<div class="scroller"><table class="pv"><thead><tr><th>Player</th>' + s.rounds.map((_, r) => '<th>Round ' + (r + 1) + '</th>').join('') + '</tr></thead><tbody>';
+  for (let p = 0; p < s.players; p++) {
+    const hide = q && match && !match(p);
+    html += '<tr' + (hide ? ' class="hide"' : '') + '><td><strong>' + esc(nameOf(p)) + '</strong></td>' + where[p].map((w) => '<td>' + esc(w) + '</td>').join('') + '</tr>';
+  }
+  return html + '</tbody></table></div>';
+}
+
+function renderCards(s, nameOf, match, q) {
+  const where = whereTable(s, true);
+  let html = '<p class="hint no-print">One card per player. Print this view and cut the cards apart, or have players look themselves up on their phone.</p><div class="cards">';
+  for (let p = 0; p < s.players; p++) {
+    if (q && match && !match(p)) continue;
+    html += '<div class="card"><div class="cname">' + esc(nameOf(p)) + '</div><ol>' + where[p].map((w) => '<li>' + esc(w) + '</li>').join('') + '</ol></div>';
+  }
+  return html + '</div>';
+}
+
+
+</script>
+<script>
+(function(){
+  const INIT = {"p":20,"r":5,"seed":20005};
+  const $ = (id) => document.getElementById(id);
+  let state = { seed: INIT.seed || 1, view: 'round', sched: null, names: [] };
+  function readNames(){ return $('names').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 400); }
+  function nameOf(i){ return state.names[i] || ('Player ' + (i + 1)); }
+
+  function run(newSeed){
+    const names = readNames();
+    if (names.length >= 2) $('players').value = names.length;
+    const players = Math.floor(+$('players').value || 0);
+    const seats = Math.floor(+$('seats').value || 4);
+    const rounds = Math.floor(+$('rounds').value || 1);
+    $('formnote').textContent = '';
+    if (players < seats) { $('formnote').textContent = 'You need at least ' + seats + ' players to fill one table.'; return; }
+    if (newSeed) state.seed = (Math.floor(Math.random() * 2147483646) + 1) >>> 0;
+    state.names = names;
+    const opts = { players, seats, rounds, seed: state.seed, uneven: $('uneven').value, method: $('method').value };
+    state.sched = generateSchedule(opts);
+    state.altRepeats = null;
+    if (state.sched.method === 'movement' && state.sched.stats.repeatPairs > 0) {
+      state.altRepeats = generateSchedule(Object.assign({}, opts, { method: 'mix' })).stats.repeatPairs;
+    }
+    render();
+  }
+
+  function render(){
+    const s = state.sched; if (!s) return;
+    const d = describe(s);
+    let extra = '';
+    if (s.fallback) extra = ' The tournament movement needs full tables of four and at least two tables, so this chart mixes everyone instead.';
+    else if (s.method === 'movement' && state.altRepeats !== null && state.altRepeats < s.stats.repeatPairs) extra = ' That is how the standard movement works out at this size. "Mix everyone" gets it down to ' + state.altRepeats + '.';
+    else if (s.method === 'mix' && d.warn) extra = ' Try "Shuffle again" for a different chart.';
+    $('summary').innerHTML = '<div class="chips">' + d.chips.map(c => '<span class="chip">' + esc(c) + '</span>').join('') + '</div><p class="' + (d.warn ? 'note' : '') + '">' + esc(d.verdict + extra) + '</p>';
+    const q = $('find').value.trim().toLowerCase();
+    const match = (i) => !!q && nameOf(i).toLowerCase().includes(q);
+    $('out').innerHTML = state.view === 'round' ? renderByRound(s, nameOf, match) : state.view === 'player' ? renderByPlayer(s, nameOf, match, q) : renderCards(s, nameOf, match, q);
+  }
+
+  function shareUrl(){
+    const s = state.sched; if (!s) return '';
+    const u = new URL('https://chenzhu511.github.io/seating/');
+    u.searchParams.set('p', s.players); u.searchParams.set('r', s.roundsCount); u.searchParams.set('s', s.seats);
+    u.searchParams.set('m', $('method').value); u.searchParams.set('u', $('uneven').value); u.searchParams.set('seed', state.seed);
+    if (state.names.length) u.searchParams.set('n', state.names.join('|'));
+    return u.toString();
+  }
+
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); run(true); });
+  $('reshuffle').addEventListener('click', () => run(true));
+  $('method').addEventListener('change', () => run(false));
+  $('uneven').addEventListener('change', () => run(false));
+  $('find').addEventListener('input', render);
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+    state.view = b.dataset.view;
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  $('print').addEventListener('click', () => {
+    try { window.print(); } catch (e) {}
+    setTimeout(() => { $('actionnote').textContent = 'If no print window opened, use your browser\'s own Print command.'; }, 800);
+  });
+  $('copy').addEventListener('click', async () => {
+    const url = shareUrl();
+    try { await navigator.clipboard.writeText(url); $('actionnote').textContent = 'Link copied. Anyone who opens it sees this same chart.'; }
+    catch (e) { $('actionnote').textContent = 'Could not copy automatically. The link is: ' + url; }
+  });
+
+  function apply(o){
+    if (o.p) $('players').value = o.p; if (o.r) $('rounds').value = o.r; if (o.s) $('seats').value = o.s;
+    if (o.m === 'movement' || o.m === 'mix') $('method').value = o.m;
+    if (o.u === 'small' || o.u === 'sitout') $('uneven').value = o.u;
+    if (o.seed) state.seed = (+o.seed) >>> 0;
+  }
+  apply(INIT);
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get('p')) {
+      apply({ p: q.get('p'), r: q.get('r'), s: q.get('s'), m: q.get('m'), u: q.get('u'), seed: q.get('seed') });
+      if (q.get('n')) $('names').value = q.get('n').split('|').join('\n');
+    }
+  } catch (e) {}
+  run(false);
+})();
+</script>
+</body>
+</html>

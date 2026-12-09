@@ -1,0 +1,34 @@
+# Mahjong Table Rotation
+
+> A free web tool that builds seating rotation charts for mahjong and mah jongg groups, clubs and small tournaments. It runs in the browser, needs no account and stores nothing.
+
+## Tool
+- [Rotation generator](https://chenzhu511.github.io/seating/): enter players and rounds; choose between mixing everyone or the East-stays tournament movement; tables of three or sit-outs for uneven groups; print by round, by player, or as player cards.
+
+## Guides
+- [How to rotate players between mahjong tables](https://chenzhu511.github.io/seating/guides/how-to-rotate-players-between-mahjong-tables/): Four ways to move players between tables at a mahjong or mah jongg get-together, what each is good for, and where each goes wrong.
+- [What to do when your mahjong group is not a multiple of four](https://chenzhu511.github.io/seating/guides/mahjong-group-not-a-multiple-of-four/): Ten, eleven or thirteen players? The two ways to set up tables, with a table showing the split for every group size from 5 to 23.
+- [The East-stays tournament movement: when it works and when it repeats pairings](https://chenzhu511.github.io/seating/guides/east-stays-tournament-movement/): East stays, South down one, North up one, West up two. A table of how many rounds this mah jongg movement runs before players meet again, for 2 to 12 tables.
+
+## Ready-made charts
+- [8 players, 3 rounds](https://chenzhu511.github.io/seating/charts/8-players-3-rounds/)
+- [10 players, 3 rounds](https://chenzhu511.github.io/seating/charts/10-players-3-rounds/)
+- [11 players, 3 rounds](https://chenzhu511.github.io/seating/charts/11-players-3-rounds/)
+- [12 players, 3 rounds](https://chenzhu511.github.io/seating/charts/12-players-3-rounds/)
+- [12 players, 4 rounds](https://chenzhu511.github.io/seating/charts/12-players-4-rounds/)
+- [13 players, 4 rounds](https://chenzhu511.github.io/seating/charts/13-players-4-rounds/)
+- [14 players, 4 rounds](https://chenzhu511.github.io/seating/charts/14-players-4-rounds/)
+- [15 players, 4 rounds](https://chenzhu511.github.io/seating/charts/15-players-4-rounds/)
+- [16 players, 4 rounds](https://chenzhu511.github.io/seating/charts/16-players-4-rounds/)
+- [16 players, 5 rounds](https://chenzhu511.github.io/seating/charts/16-players-5-rounds/)
+- [20 players, 4 rounds](https://chenzhu511.github.io/seating/charts/20-players-4-rounds/)
+- [20 players, 5 rounds](https://chenzhu511.github.io/seating/charts/20-players-5-rounds/)
+- [24 players, 4 rounds](https://chenzhu511.github.io/seating/charts/24-players-4-rounds/)
+- [24 players, 6 rounds](https://chenzhu511.github.io/seating/charts/24-players-6-rounds/)
+- [28 players, 5 rounds](https://chenzhu511.github.io/seating/charts/28-players-5-rounds/)
+- [28 players, 6 rounds](https://chenzhu511.github.io/seating/charts/28-players-6-rounds/)
+- [32 players, 4 rounds](https://chenzhu511.github.io/seating/charts/32-players-4-rounds/)
+- [32 players, 6 rounds](https://chenzhu511.github.io/seating/charts/32-players-6-rounds/)
+- [40 players, 6 rounds](https://chenzhu511.github.io/seating/charts/40-players-6-rounds/)
+- [48 players, 6 rounds](https://chenzhu511.github.io/seating/charts/48-players-6-rounds/)
+- [64 players, 8 rounds](https://chenzhu511.github.io/seating/charts/64-players-8-rounds/)

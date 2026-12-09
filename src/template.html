@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="A free seating rotation generator for mahjong clubs, mah jongg groups and small tournaments. Enter the number of players and rounds and it builds a round-by-round chart of who sits at which table, keeping repeat pairings low, with tables of three or fair sit-outs when the group does not divide by four. Charts can be viewed by round, by player or as printable player cards. Also called a table rotation chart, round robin seating or mixer schedule.">
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{CANON}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{CANON}}">
+<script type="application/ld+json">{{JSONLD}}</script>
+<style>
+/* Plan: quiet paper-and-felt look. One green accent, large readable type, charts that print cleanly. */
+:root{--bg:#f6f4ee;--card:#fffdf8;--ink:#1f2a24;--muted:#56635b;--line:#d9d4c6;--accent:#1c6646;--accent-ink:#fff;--soft:#e4eee7;--warn:#7a4f00}
+@media (prefers-color-scheme:dark){:root{--bg:#141a17;--card:#1b2320;--ink:#e9efe9;--muted:#a3b3a9;--line:#2c3833;--accent:#5cbd91;--accent-ink:#0d1512;--soft:#22302a;--warn:#e3b55f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px 16px 64px}
+h1{font-size:1.75rem;line-height:1.2;margin:.5em 0 .3em}
+h2{font-size:1.3rem;margin:1.7em 0 .5em}
+p{margin:.5em 0} a{color:var(--accent)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+.no-screen{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.95rem;flex-wrap:wrap}
+.top a{text-decoration:none;font-weight:600}
+.top nav a{font-weight:400;margin-left:14px}
+.lede{font-size:1.08rem;max-width:64ch}
+</style>
+<div class="top no-print"><a href="{{BASE}}">Mahjong Table Rotation</a><nav><a href="{{BASE}}#charts">Ready-made charts</a><a href="{{BASE}}guides/">Guides</a></nav></div>
+<header>
+  <h1>{{H1}}</h1>
+  <p class="lede">{{LEDE}}</p>
+</header>
+
+<style>
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:4px}
+input[type=number],input[type=text],textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:12px 18px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.hint{font-size:.9rem;color:var(--muted)}
+details summary{cursor:pointer;color:var(--accent);margin-top:12px}
+</style>
+<section class="panel no-print" aria-label="Event details">
+  <form id="f">
+    <div class="grid">
+      <div><label for="players">Players</label><input id="players" type="number" min="4" max="400" value="16" inputmode="numeric"></div>
+      <div><label for="rounds">Rounds</label><input id="rounds" type="number" min="1" max="30" value="4" inputmode="numeric"></div>
+      <div><label for="seats">Seats per table</label><input id="seats" type="number" min="2" max="8" value="4" inputmode="numeric"></div>
+    </div>
+    <div class="grid2">
+      <div><label for="method">How to rotate</label>
+        <select id="method">
+          <option value="mix">Mix everyone (fewest repeat pairings)</option>
+          <option value="movement">Tournament movement (East stays, South down 1, North up 1, West up 2)</option>
+        </select></div>
+      <div><label for="uneven">If players don't fill every table</label>
+        <select id="uneven">
+          <option value="small">Use some tables of three, nobody waits</option>
+          <option value="sitout">Keep full tables, take turns sitting out</option>
+        </select></div>
+    </div>
+    <details>
+      <summary>Add player names (optional)</summary>
+      <label for="names" style="margin-top:8px">One name per line. Leave blank to use Player 1, Player 2…</label>
+      <textarea id="names" placeholder="Alice&#10;Ben&#10;Carmen"></textarea>
+      <p class="hint">If you list names, the number of names sets the number of players. Names stay in your browser.</p>
+    </details>
+    <div class="row">
+      <button class="btn" type="submit">Make the chart</button>
+      <button class="btn ghost" type="button" id="reshuffle">Shuffle again</button>
+      <span class="hint" id="formnote"></span>
+    </div>
+  </form>
+</section>
+
+<style>
+.summary{margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:.5em 0}
+.chip{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.note{color:var(--warn)}
+.tabs{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap;align-items:center}
+.tab{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px 14px}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.find{margin-left:auto;max-width:230px}
+</style>
+<section class="summary" id="summary" aria-live="polite">{{STATIC_SUMMARY}}</section>
+<div class="tabs no-print" id="tabs">
+  <button class="tab" type="button" data-view="round" aria-pressed="true">By round</button>
+  <button class="tab" type="button" data-view="player" aria-pressed="false">By player</button>
+  <button class="tab" type="button" data-view="cards" aria-pressed="false">Player cards</button>
+  <button class="btn ghost" type="button" id="print">Print</button>
+  <button class="btn ghost" type="button" id="copy">Copy link</button>
+  <input class="find" id="find" type="text" placeholder="Find a player" aria-label="Find a player">
+</div>
+<p class="hint no-print" id="actionnote"></p>
+
+<style>
+.round{margin-top:18px;break-inside:avoid}
+.round h3{margin:0 0 8px;font-size:1.1rem}
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;break-inside:avoid}
+.tbl h4{margin:0 0 6px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tbl ul{list-style:none;margin:0;padding:0}
+.tbl li{display:flex;gap:8px;padding:2px 0}
+.wind{width:1.4em;font-weight:700;color:var(--accent)}
+.hit{background:var(--soft);border-radius:4px;font-weight:700}
+.byes{margin-top:8px;color:var(--muted)}
+.scroller{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:12px}
+table.pv{border-collapse:collapse;width:100%;font-size:.95rem}
+table.pv th,table.pv td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.pv th{font-size:.82rem;color:var(--muted)}
+table.pv tr.hide{display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.card{background:var(--card);border:1px dashed var(--muted);border-radius:8px;padding:10px 12px;break-inside:avoid}
+.cname{font-weight:700;font-size:1.05rem;margin-bottom:4px}
+.card ol{margin:0;padding-left:1.3em}
+</style>
+<section id="out">{{STATIC_OUT}}</section>
+
+<style>
+.prose{max-width:68ch}
+.prose h2{margin-top:2em}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.preset{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);text-decoration:none;font-size:.95rem}
+.faq dt{font-weight:700;margin-top:1em}
+.faq dd{margin:.3em 0 0;max-width:68ch}
+footer{margin-top:40px;font-size:.9rem;color:var(--muted)}
+@media print{
+  .no-print{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  main{max-width:none;padding:0}
+  .tbl,.scroller,.card{border-color:#777;background:#fff}
+  .lede{display:none}
+  .cards{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+<section class="prose no-print">{{EXTRA}}</section>
+
+<section class="no-print" id="charts">
+  <h2>Ready-made charts</h2>
+  <p class="hint">Pick a size to open a chart you can print straight away.</p>
+  <div class="presets">{{PRESET_LINKS}}</div>
+</section>
+
+<section class="no-print faq prose">{{FAQ}}</section>
+
+<footer class="no-print">A free tool for mahjong and mah jongg groups. It does not store your player list. Scoring and standings are not built yet.</footer>
+</main>
+
+<script>
+/*CORE*/
+</script>
+<script>
+(function(){
+  const INIT = {{INIT}};
+  const $ = (id) => document.getElementById(id);
+  let state = { seed: INIT.seed || 1, view: 'round', sched: null, names: [] };
+  function readNames(){ return $('names').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 400); }
+  function nameOf(i){ return state.names[i] || ('Player ' + (i + 1)); }
+
+  function run(newSeed){
+    const names = readNames();
+    if (names.length >= 2) $('players').value = names.length;
+    const players = Math.floor(+$('players').value || 0);
+    const seats = Math.floor(+$('seats').value || 4);
+    const rounds = Math.floor(+$('rounds').value || 1);
+    $('formnote').textContent = '';
+    if (players < seats) { $('formnote').textContent = 'You need at least ' + seats + ' players to fill one table.'; return; }
+    if (newSeed) state.seed = (Math.floor(Math.random() * 2147483646) + 1) >>> 0;
+    state.names = names;
+    const opts = { players, seats, rounds, seed: state.seed, uneven: $('uneven').value, method: $('method').value };
+    state.sched = generateSchedule(opts);
+    state.altRepeats = null;
+    if (state.sched.method === 'movement' && state.sched.stats.repeatPairs > 0) {
+      state.altRepeats = generateSchedule(Object.assign({}, opts, { method: 'mix' })).stats.repeatPairs;
+    }
+    render();
+  }
+
+  function render(){
+    const s = state.sched; if (!s) return;
+    const d = describe(s);
+    let extra = '';
+    if (s.fallback) extra = ' The tournament movement needs full tables of four and at least two tables, so this chart mixes everyone instead.';
+    else if (s.method === 'movement' && state.altRepeats !== null && state.altRepeats < s.stats.repeatPairs) extra = ' That is how the standard movement works out at this size. "Mix everyone" gets it down to ' + state.altRepeats + '.';
+    else if (s.method === 'mix' && d.warn) extra = ' Try "Shuffle again" for a different chart.';
+    $('summary').innerHTML = '<div class="chips">' + d.chips.map(c => '<span class="chip">' + esc(c) + '</span>').join('') + '</div><p class="' + (d.warn ? 'note' : '') + '">' + esc(d.verdict + extra) + '</p>';
+    const q = $('find').value.trim().toLowerCase();
+    const match = (i) => !!q && nameOf(i).toLowerCase().includes(q);
+    $('out').innerHTML = state.view === 'round' ? renderByRound(s, nameOf, match) : state.view === 'player' ? renderByPlayer(s, nameOf, match, q) : renderCards(s, nameOf, match, q);
+  }
+
+  function shareUrl(){
+    const s = state.sched; if (!s) return '';
+    const u = new URL('{{TOOL_URL}}');
+    u.searchParams.set('p', s.players); u.searchParams.set('r', s.roundsCount); u.searchParams.set('s', s.seats);
+    u.searchParams.set('m', $('method').value); u.searchParams.set('u', $('uneven').value); u.searchParams.set('seed', state.seed);
+    if (state.names.length) u.searchParams.set('n', state.names.join('|'));
+    return u.toString();
+  }
+
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); run(true); });
+  $('reshuffle').addEventListener('click', () => run(true));
+  $('method').addEventListener('change', () => run(false));
+  $('uneven').addEventListener('change', () => run(false));
+  $('find').addEventListener('input', render);
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+    state.view = b.dataset.view;
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  $('print').addEventListener('click', () => {
+    try { window.print(); } catch (e) {}
+    setTimeout(() => { $('actionnote').textContent = 'If no print window opened, use your browser\'s own Print command.'; }, 800);
+  });
+  $('copy').addEventListener('click', async () => {
+    const url = shareUrl();
+    try { await navigator.clipboard.writeText(url); $('actionnote').textContent = 'Link copied. Anyone who opens it sees this same chart.'; }
+    catch (e) { $('actionnote').textContent = 'Could not copy automatically. The link is: ' + url; }
+  });
+
+  function apply(o){
+    if (o.p) $('players').value = o.p; if (o.r) $('rounds').value = o.r; if (o.s) $('seats').value = o.s;
+    if (o.m === 'movement' || o.m === 'mix') $('method').value = o.m;
+    if (o.u === 'small' || o.u === 'sitout') $('uneven').value = o.u;
+    if (o.seed) state.seed = (+o.seed) >>> 0;
+  }
+  apply(INIT);
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get('p')) {
+      apply({ p: q.get('p'), r: q.get('r'), s: q.get('s'), m: q.get('m'), u: q.get('u'), seed: q.get('seed') });
+      if (q.get('n')) $('names').value = q.get('n').split('|').join('\n');
+    }
+  } catch (e) {}
+  run(false);
+})();
+</script>
+</body>
+</html>

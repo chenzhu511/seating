@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chenzhu511.github.io/seating/sitemap.xml
