@@ -11,7 +11,8 @@
 <meta property="og:description" content="Free mahjong and mah jongg seating rotation generator. Enter players and rounds, get a printable chart of who sits where each round, with few repeat pairings, tables of three when needed, and player cards.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chenzhu511.github.io/seating/">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Mahjong Table Rotation Generator","url":"https://chenzhu511.github.io/seating/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Builds a seating rotation chart for mahjong clubs and small tournaments: who sits at which table each round, with few repeat pairings."},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the chart try to do?","acceptedAnswer":{"@type":"Answer","text":"Seat everyone each round so that people play with as many different players as possible. For many sizes there is a chart where nobody plays with the same person twice. For others that cannot be done, for example when there are more rounds than there are new people to meet, and the chart keeps repeats to the lowest number it can find."}},{"@type":"Question","name":"What if our group is not a multiple of four?","acceptedAnswer":{"@type":"Answer","text":"You choose. The chart can set up some tables of three so that nobody waits, which suits American mah jongg and most social play. Or it can keep every table full and take turns sitting out, so nobody sits out twice before everyone has sat out once."}},{"@type":"Question","name":"What is the tournament movement?","acceptedAnswer":{"@type":"Answer","text":"A common way to run American mah jongg tournaments. Whoever starts as East stays at the same table all day. After each round South moves down one table, North moves up one and West moves up two. Players can follow it without a chart, but at some table counts it puts the same people together again. The page tells you how many repeats it causes for your numbers."}},{"@type":"Question","name":"What are E, S, W and N?","acceptedAnswer":{"@type":"Answer","text":"Starting seats: East, South, West and North. When you mix everyone, the chart also spreads the seats around so the same person is not East every round."}},{"@type":"Question","name":"Does it work for other games?","acceptedAnswer":{"@type":"Answer","text":"Yes. Change the seats per table for bridge, euchre, canasta, bunco, board game nights or any mixer where people move between tables."}},{"@type":"Question","name":"Is my list of names stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser. Nothing is sent to a server. If you copy a link to share a chart, the names are part of that link."}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Mahjong Table Rotation Generator","url":"https://chenzhu511.github.io/seating/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Builds a seating rotation chart for mahjong clubs and small tournaments: who sits at which table each round, with few repeat pairings."},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the chart try to do?","acceptedAnswer":{"@type":"Answer","text":"Seat everyone each round so that people play with as many different players as possible. For many sizes there is a chart where nobody plays with the same person twice. For others that cannot be done, for example when there are more rounds than there are new people to meet, and the chart keeps repeats to the lowest number it can find."}},{"@type":"Question","name":"What if our group is not a multiple of four?","acceptedAnswer":{"@type":"Answer","text":"You choose. The chart can set up some tables of three so that nobody waits, which suits American mah jongg and most social play. Or it can keep every table full and take turns sitting out, so nobody sits out twice before everyone has sat out once."}},{"@type":"Question","name":"What is the tournament movement?","acceptedAnswer":{"@type":"Answer","text":"A common way to run American mah jongg tournaments. Whoever starts as East stays at the same table all day. After each round South moves down one table, North moves up one and West moves up two. Players can follow it without a chart, but at some table counts it puts the same people together again. The page tells you how many repeats it causes for your numbers."}},{"@type":"Question","name":"What are E, S, W and N?","acceptedAnswer":{"@type":"Answer","text":"Starting seats: East, South, West and North. When you mix everyone, the chart also spreads the seats around so the same person is not East every round."}},{"@type":"Question","name":"Does it work for other games?","acceptedAnswer":{"@type":"Answer","text":"Yes. Change the seats per table for bridge, euchre, canasta, bunco, board game nights or any mixer where people move between tables."}},{"@type":"Question","name":"Is my list of names stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The names stay in your browser and are never sent to a server. If you copy a link to share a chart, the names travel inside that link, in the part after the # sign, which browsers do not send to websites."}}]}]</script>
+
 <style>
 /* Plan: quiet paper-and-felt look. One green accent, large readable type, charts that print cleanly. */
 :root{--bg:#f6f4ee;--card:#fffdf8;--ink:#1f2a24;--muted:#56635b;--line:#d9d4c6;--accent:#1c6646;--accent-ink:#fff;--soft:#e4eee7;--warn:#7a4f00}
@@ -159,7 +160,7 @@ footer{margin-top:40px;font-size:.9rem;color:var(--muted)}
   <div class="presets"><a class="preset" href="/seating/charts/8-players-3-rounds/">8 players · 3 rounds</a><a class="preset" href="/seating/charts/10-players-3-rounds/">10 players · 3 rounds</a><a class="preset" href="/seating/charts/11-players-3-rounds/">11 players · 3 rounds</a><a class="preset" href="/seating/charts/12-players-3-rounds/">12 players · 3 rounds</a><a class="preset" href="/seating/charts/12-players-4-rounds/">12 players · 4 rounds</a><a class="preset" href="/seating/charts/13-players-4-rounds/">13 players · 4 rounds</a><a class="preset" href="/seating/charts/14-players-4-rounds/">14 players · 4 rounds</a><a class="preset" href="/seating/charts/15-players-4-rounds/">15 players · 4 rounds</a><a class="preset" href="/seating/charts/16-players-4-rounds/">16 players · 4 rounds</a><a class="preset" href="/seating/charts/16-players-5-rounds/">16 players · 5 rounds</a><a class="preset" href="/seating/charts/20-players-4-rounds/">20 players · 4 rounds</a><a class="preset" href="/seating/charts/20-players-5-rounds/">20 players · 5 rounds</a><a class="preset" href="/seating/charts/24-players-4-rounds/">24 players · 4 rounds</a><a class="preset" href="/seating/charts/24-players-6-rounds/">24 players · 6 rounds</a><a class="preset" href="/seating/charts/28-players-5-rounds/">28 players · 5 rounds</a><a class="preset" href="/seating/charts/28-players-6-rounds/">28 players · 6 rounds</a><a class="preset" href="/seating/charts/32-players-4-rounds/">32 players · 4 rounds</a><a class="preset" href="/seating/charts/32-players-6-rounds/">32 players · 6 rounds</a><a class="preset" href="/seating/charts/40-players-6-rounds/">40 players · 6 rounds</a><a class="preset" href="/seating/charts/48-players-6-rounds/">48 players · 6 rounds</a><a class="preset" href="/seating/charts/64-players-8-rounds/">64 players · 8 rounds</a></div>
 </section>
 
-<section class="no-print faq prose"><h2>Questions</h2><dl><dt>What does the chart try to do?</dt><dd>Seat everyone each round so that people play with as many different players as possible. For many sizes there is a chart where nobody plays with the same person twice. For others that cannot be done, for example when there are more rounds than there are new people to meet, and the chart keeps repeats to the lowest number it can find.</dd><dt>What if our group is not a multiple of four?</dt><dd>You choose. The chart can set up some tables of three so that nobody waits, which suits American mah jongg and most social play. Or it can keep every table full and take turns sitting out, so nobody sits out twice before everyone has sat out once.</dd><dt>What is the tournament movement?</dt><dd>A common way to run American mah jongg tournaments. Whoever starts as East stays at the same table all day. After each round South moves down one table, North moves up one and West moves up two. Players can follow it without a chart, but at some table counts it puts the same people together again. The page tells you how many repeats it causes for your numbers.</dd><dt>What are E, S, W and N?</dt><dd>Starting seats: East, South, West and North. When you mix everyone, the chart also spreads the seats around so the same person is not East every round.</dd><dt>Does it work for other games?</dt><dd>Yes. Change the seats per table for bridge, euchre, canasta, bunco, board game nights or any mixer where people move between tables.</dd><dt>Is my list of names stored anywhere?</dt><dd>No. Everything runs in your browser. Nothing is sent to a server. If you copy a link to share a chart, the names are part of that link.</dd></dl></section>
+<section class="no-print faq prose"><h2>Questions</h2><dl><dt>What does the chart try to do?</dt><dd>Seat everyone each round so that people play with as many different players as possible. For many sizes there is a chart where nobody plays with the same person twice. For others that cannot be done, for example when there are more rounds than there are new people to meet, and the chart keeps repeats to the lowest number it can find.</dd><dt>What if our group is not a multiple of four?</dt><dd>You choose. The chart can set up some tables of three so that nobody waits, which suits American mah jongg and most social play. Or it can keep every table full and take turns sitting out, so nobody sits out twice before everyone has sat out once.</dd><dt>What is the tournament movement?</dt><dd>A common way to run American mah jongg tournaments. Whoever starts as East stays at the same table all day. After each round South moves down one table, North moves up one and West moves up two. Players can follow it without a chart, but at some table counts it puts the same people together again. The page tells you how many repeats it causes for your numbers.</dd><dt>What are E, S, W and N?</dt><dd>Starting seats: East, South, West and North. When you mix everyone, the chart also spreads the seats around so the same person is not East every round.</dd><dt>Does it work for other games?</dt><dd>Yes. Change the seats per table for bridge, euchre, canasta, bunco, board game nights or any mixer where people move between tables.</dd><dt>Is my list of names stored anywhere?</dt><dd>No. The names stay in your browser and are never sent to a server. If you copy a link to share a chart, the names travel inside that link, in the part after the # sign, which browsers do not send to websites.</dd></dl></section>
 
 <footer class="no-print">A free tool for mahjong and mah jongg groups. It does not store your player list. Scoring and standings are not built yet.</footer>
 </main>
@@ -418,10 +419,11 @@ function renderCards(s, nameOf, match, q) {
   const INIT = {"p":16,"r":4,"seed":16004};
   const $ = (id) => document.getElementById(id);
   let state = { seed: INIT.seed || 1, view: 'round', sched: null, names: [] };
+  function track(n, d){ try { if (window.umami) window.umami.track(n, d); } catch (e) {} }
   function readNames(){ return $('names').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 400); }
   function nameOf(i){ return state.names[i] || ('Player ' + (i + 1)); }
 
-  function run(newSeed){
+  function run(newSeed, why){
     const names = readNames();
     if (names.length >= 2) $('players').value = names.length;
     const players = Math.floor(+$('players').value || 0);
@@ -431,6 +433,7 @@ function renderCards(s, nameOf, match, q) {
     if (players < seats) { $('formnote').textContent = 'You need at least ' + seats + ' players to fill one table.'; return; }
     if (newSeed) state.seed = (Math.floor(Math.random() * 2147483646) + 1) >>> 0;
     state.names = names;
+    if (why) track('chart_made', { players: players, rounds: rounds, method: $('method').value, why: why });
     const opts = { players, seats, rounds, seed: state.seed, uneven: $('uneven').value, method: $('method').value };
     state.sched = generateSchedule(opts);
     state.altRepeats = null;
@@ -458,26 +461,27 @@ function renderCards(s, nameOf, match, q) {
     const u = new URL('https://chenzhu511.github.io/seating/');
     u.searchParams.set('p', s.players); u.searchParams.set('r', s.roundsCount); u.searchParams.set('s', s.seats);
     u.searchParams.set('m', $('method').value); u.searchParams.set('u', $('uneven').value); u.searchParams.set('seed', state.seed);
-    if (state.names.length) u.searchParams.set('n', state.names.join('|'));
+    if (state.names.length) u.hash = 'n=' + encodeURIComponent(state.names.join('|'));
     return u.toString();
   }
 
-  $('f').addEventListener('submit', (e) => { e.preventDefault(); run(true); });
-  $('reshuffle').addEventListener('click', () => run(true));
-  $('method').addEventListener('change', () => run(false));
-  $('uneven').addEventListener('change', () => run(false));
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); run(true, 'make'); });
+  $('reshuffle').addEventListener('click', () => run(true, 'shuffle'));
+  $('method').addEventListener('change', () => run(false, 'method'));
+  $('uneven').addEventListener('change', () => run(false, 'uneven'));
   $('find').addEventListener('input', render);
   document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
-    state.view = b.dataset.view;
+    state.view = b.dataset.view; track('view_' + state.view);
     document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     render();
   }));
   $('print').addEventListener('click', () => {
+    track('print');
     try { window.print(); } catch (e) {}
     setTimeout(() => { $('actionnote').textContent = 'If no print window opened, use your browser\'s own Print command.'; }, 800);
   });
   $('copy').addEventListener('click', async () => {
-    const url = shareUrl();
+    const url = shareUrl(); track('copy_link');
     try { await navigator.clipboard.writeText(url); $('actionnote').textContent = 'Link copied. Anyone who opens it sees this same chart.'; }
     catch (e) { $('actionnote').textContent = 'Could not copy automatically. The link is: ' + url; }
   });
@@ -493,8 +497,9 @@ function renderCards(s, nameOf, match, q) {
     const q = new URLSearchParams(location.search);
     if (q.get('p')) {
       apply({ p: q.get('p'), r: q.get('r'), s: q.get('s'), m: q.get('m'), u: q.get('u'), seed: q.get('seed') });
-      if (q.get('n')) $('names').value = q.get('n').split('|').join('\n');
     }
+    const h = location.hash || '';
+    if (h.indexOf('#n=') === 0) $('names').value = decodeURIComponent(h.slice(3)).split('|').join('\n');
   } catch (e) {}
   run(false);
 })();

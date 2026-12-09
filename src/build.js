@@ -7,6 +7,9 @@ const OUT = process.argv[2];
 const ORIGIN = process.argv[3] || 'https://chenzhu511.github.io';
 const BASE = process.argv[4] || '/seating/';
 const SITE = ORIGIN + BASE;
+const UMAMI_ID = process.env.UMAMI_ID || '';
+const ANALYTICS = UMAMI_ID ? '<script defer src="https://cloud.umami.is/script.js" data-website-id="' + UMAMI_ID + '" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>' : '';
+const PRIVACY_LINE = UMAMI_ID ? 'Your player list never leaves your browser. The site counts visits and which chart sizes get made, without cookies.' : 'It does not store your player list.';
 const { esc, plural } = view;
 
 const coreSrc = fs.readFileSync(path.join(__dirname, 'core.js'), 'utf8').replace(/if \(typeof module[^\n]*\n?/, '');
@@ -29,7 +32,7 @@ const FAQ = [
   ['What is the tournament movement?', 'A common way to run American mah jongg tournaments. Whoever starts as East stays at the same table all day. After each round South moves down one table, North moves up one and West moves up two. Players can follow it without a chart, but at some table counts it puts the same people together again. The page tells you how many repeats it causes for your numbers.'],
   ['What are E, S, W and N?', 'Starting seats: East, South, West and North. When you mix everyone, the chart also spreads the seats around so the same person is not East every round.'],
   ['Does it work for other games?', 'Yes. Change the seats per table for bridge, euchre, canasta, bunco, board game nights or any mixer where people move between tables.'],
-  ['Is my list of names stored anywhere?', 'No. Everything runs in your browser. Nothing is sent to a server. If you copy a link to share a chart, the names are part of that link.'],
+  ['Is my list of names stored anywhere?', 'No. The names stay in your browser and are never sent to a server. If you copy a link to share a chart, the names travel inside that link, in the part after the # sign, which browsers do not send to websites.' + (UMAMI_ID ? ' The site does count visits and which chart sizes get made, without cookies and without names.' : '')],
 ];
 const faqHtml = '<h2>Questions</h2><dl>' + FAQ.map(([q, a]) => '<dt>' + esc(q) + '</dt><dd>' + esc(a) + '</dd>').join('') + '</dl>';
 
@@ -41,6 +44,7 @@ function page(o) {
     .replace('/*CORE*/', () => coreSrc + '\n' + viewSrc)
     .split('{{TITLE}}').join(esc(o.title)).split('{{DESC}}').join(esc(o.desc)).split('{{CANON}}').join(o.canon)
     .replace('{{JSONLD}}', () => JSON.stringify(o.jsonld))
+    .replace('{{ANALYTICS}}', () => ANALYTICS).replace('{{PRIVACY_LINE}}', PRIVACY_LINE)
     .replace('{{H1}}', esc(o.h1)).replace('{{LEDE}}', esc(o.lede))
     .replace('{{STATIC_SUMMARY}}', () => summary).replace('{{STATIC_OUT}}', () => view.renderByRound(s, nameOf, null))
     .replace('{{EXTRA}}', () => o.extra || '').replace('{{PRESET_LINKS}}', () => presetLinks).replace('{{FAQ}}', () => o.faq || '')
@@ -98,7 +102,7 @@ const guideCss = fs.readFileSync(path.join(__dirname, 'guide.css'), 'utf8');
 function guidePage(g) {
   return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(g.title) + '</title><meta name="description" content="' + esc(g.desc) + '"><link rel="canonical" href="' + SITE + g.path + '"><meta property="og:title" content="' + esc(g.title) + '"><meta property="og:description" content="' + esc(g.desc) + '"><meta property="og:type" content="article"><script type="application/ld+json">' +
     JSON.stringify({ '@context': 'https://schema.org', '@type': g.path === 'guides/' ? 'CollectionPage' : 'Article', headline: g.title, description: g.desc, url: SITE + g.path, dateModified: g.date, datePublished: g.date }) +
-    '</script><style>' + guideCss + '</style></head><body><main><div class="top"><a href="' + BASE + '">Mahjong Table Rotation</a><nav><a href="' + BASE + '#charts">Ready-made charts</a><a href="' + BASE + 'guides/">Guides</a></nav></div><article><h1>' + esc(g.h1 || g.title) + '</h1>' + g.body +
+    '</script>' + ANALYTICS + '<style>' + guideCss + '</style></head><body><main><div class="top"><a href="' + BASE + '">Mahjong Table Rotation</a><nav><a href="' + BASE + '#charts">Ready-made charts</a><a href="' + BASE + 'guides/">Guides</a></nav></div><article><h1>' + esc(g.h1 || g.title) + '</h1>' + g.body +
     '<p class="cta"><a class="btn" href="' + BASE + '">Make a rotation chart</a></p></article><footer>A free tool for mahjong and mah jongg groups.</footer></main></body></html>';
 }
 const guides = require('./guides.js')({ core, view, BASE, plural, esc, slug, PRESETS });
