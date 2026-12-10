@@ -8,13 +8,13 @@ const ORIGIN = process.argv[3] || 'https://chenzhu511.github.io';
 const BASE = process.argv[4] || '/seating/';
 const SITE = ORIGIN + BASE;
 const UMAMI_ID = process.env.UMAMI_ID || '';
-const GA_ID = process.env.GA_ID || '';
+const GA_ID = process.env.GA_ID === 'off' ? '' : (process.env.GA_ID || 'G-K65ZWZBZMP');
 // Google Analytics: analytics only, no advertising signals, no cookies for visitors in Europe, and the address sent never includes names.
 const EU = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
 const GA_SNIPPET = GA_ID ? '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:' + JSON.stringify(EU) + '});gtag("js",new Date());gtag("config","' + GA_ID + '",{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname});</script>' : '';
 const ANALYTICS = GA_SNIPPET || (UMAMI_ID ? '<script defer src="https://cloud.umami.is/script.js" data-website-id="' + UMAMI_ID + '" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>' : '');
 const COUNTING = !!(GA_ID || UMAMI_ID);
-const PRIVACY_LINE = GA_ID ? 'Your player list never leaves your browser. The site uses Google Analytics to count visits and which chart sizes get made; names are never included.' : UMAMI_ID ? 'Your player list never leaves your browser. The site counts visits and which chart sizes get made, without cookies.' : 'It does not store your player list.';
+const PRIVACY_LINE = GA_ID ? 'Your player list never leaves your browser. <a href="' + BASE + 'privacy/">Privacy</a>.' : UMAMI_ID ? 'Your player list never leaves your browser. The site counts visits and which chart sizes get made, without cookies.' : 'It does not store your player list.';
 const { esc, plural } = view;
 
 const coreSrc = fs.readFileSync(path.join(__dirname, 'core.js'), 'utf8').replace(/if \(typeof module[^\n]*\n?/, '');
@@ -108,10 +108,18 @@ function guidePage(g) {
   return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(g.title) + '</title><meta name="description" content="' + esc(g.desc) + '"><link rel="canonical" href="' + SITE + g.path + '"><meta property="og:title" content="' + esc(g.title) + '"><meta property="og:description" content="' + esc(g.desc) + '"><meta property="og:type" content="article"><script type="application/ld+json">' +
     JSON.stringify({ '@context': 'https://schema.org', '@type': g.path === 'guides/' ? 'CollectionPage' : 'Article', headline: g.title, description: g.desc, url: SITE + g.path, dateModified: g.date, datePublished: g.date }) +
     '</script>' + ANALYTICS + '<style>' + guideCss + '</style></head><body><main><div class="top"><a href="' + BASE + '">Mahjong Table Rotation</a><nav><a href="' + BASE + '#charts">Ready-made charts</a><a href="' + BASE + 'guides/">Guides</a></nav></div><article><h1>' + esc(g.h1 || g.title) + '</h1>' + g.body +
-    '<p class="cta"><a class="btn" href="' + BASE + '">Make a rotation chart</a></p></article><footer>A free tool for mahjong and mah jongg groups.</footer></main></body></html>';
+    '<p class="cta"><a class="btn" href="' + BASE + '">Make a rotation chart</a></p></article><footer>A free tool for mahjong and mah jongg groups. <a href="' + BASE + 'privacy/">Privacy</a>.</footer></main></body></html>';
 }
 const guides = require('./guides.js')({ core, view, BASE, plural, esc, slug, PRESETS });
 for (const g of guides) { write(g.path + 'index.html', guidePage(g)); urls.push(g.path); }
+
+// Privacy page
+write('privacy/index.html', guidePage({ title: 'Privacy', desc: 'What this site collects and what it does not.', path: 'privacy/', date: guides[0].date, body:
+  '<h2>Your player list</h2><p>The names you type stay in your browser. They are never sent to this site or to anyone else. If you copy a link to share a chart, the names travel inside that link, in the part after the # sign, which browsers do not send to websites.</p>' +
+  '<h2>What the site counts</h2><p>The site uses Google Analytics to see how many people visit, which pages they open, roughly where visits come from, and which chart sizes get made (for example, 16 players and 4 rounds). It also counts clicks on Print, Copy link and the view buttons. This is used only to decide what to improve.</p>' +
+  '<h2>What is switched off</h2><ul><li>Advertising features and ad personalisation are off.</li><li>For visitors in the European Economic Area, the United Kingdom and Switzerland, analytics cookies are off by default.</li><li>The page address sent to Google Analytics contains only the page path, never the settings or names in a shared link.</li></ul>' +
+  '<h2>No accounts</h2><p>There is nothing to sign up for and no payment on this site.</p>' }));
+urls.push('privacy/');
 
 // Support files
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => '  <url><loc>' + SITE + u + '</loc></url>').join('\n') + '\n</urlset>\n');
