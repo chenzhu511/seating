@@ -59,10 +59,34 @@ module.exports = function ({ core, view, BASE, plural, esc, slug, PRESETS }) {
       '<p>The pattern has three parts. The movement can never stay clean for more rounds than there are tables, because by then everyone is back where they started. When the number of tables is even, South and North close on each other two tables a round and meet again after half as many rounds as there are tables. When the number of tables divides by three, South and West meet again after a third as many rounds. So 5, 7 and 11 tables give a clean day, 8 and 12 tables are clean for four rounds, 10 tables for five, 9 tables for three, and 4 or 6 tables for only two.</p>' +
       '<h2>What to do at an awkward table count</h2><ul><li>Use a mixing chart for the day instead. For 16 players over four rounds there is a chart with no repeats at all: ' + link(16, 4) + '.</li><li>Keep the movement but shorten the event to the number of clean rounds in the table.</li><li>Keep the movement and tell players in advance that some will meet twice.</li></ul><p>The <a href="' + BASE + '">rotation generator</a> shows both methods for your numbers and says how many repeats each one causes.</p>',
   };
-  const list = [g1, g2, g3];
+  // Data for the round robin guide: the most rounds our generator seats with no repeat pairing.
+  const rrRows = [];
+  for (const N of [16, 20, 24, 28, 32, 36, 40, 48, 56, 64]) {
+    let best = 1;
+    for (let R = 2; R <= Math.min(10, Math.floor((N - 1) / 3)); R++) {
+      let ok = false;
+      for (let seed = 1; seed <= 4 && !ok; seed++) ok = core.generateSchedule({ players: N, seats: 4, rounds: R, seed: N * 1000 + R + seed - 1 }).stats.repeatPairs === 0;
+      if (!ok) break; best = R;
+    }
+    rrRows.push('<tr><td>' + N + '</td><td>' + (N / 4) + '</td><td>' + Math.floor((N - 1) / 3) + '</td><td>' + best + (best === 10 ? ' or more' : '') + '</td></tr>');
+  }
+  const g4 = {
+    path: 'guides/mahjong-round-robin-seating/', date,
+    title: 'Mahjong round robin seating: how many rounds before players meet twice',
+    desc: 'For riichi, MCR and club tournaments: the limit on rounds with no repeat opponents, and how many clean rounds a quick generator finds for 16 to 64 players.',
+    body:
+      '<p>Tournament organisers often ask for a round robin where everyone plays everyone. In a four-player game that is rarely possible in a single day. What you can ask for is a partial round robin: every player plays every round, and nobody faces the same opponent twice. Mathematicians call it the social golfer problem.</p>' +
+      '<h2>The hard limit</h2><p>Each round you meet three new people. With N players there are N minus 1 others, so no schedule can run more than (N minus 1) divided by 3 rounds without a repeat, rounded down. For 16 players that limit is 5 rounds. For 24 players it is 7.</p><p>Reaching the limit is another matter. For 16 players a perfect 5 round schedule exists and has been known for a long time. For many other sizes the best possible number of rounds is lower than the limit, or is still not known.</p>' +
+      '<h2>What a quick generator finds</h2><p>We ran our own generator, which takes a second or two in a web browser, for common tournament sizes. The last column is the most rounds it seated with no repeat pairing. It stopped looking at 10 rounds.</p>' +
+      '<div class="scroll"><table><thead><tr><th>Players</th><th>Tables</th><th>Limit from the arithmetic</th><th>Clean rounds the generator finds</th></tr></thead><tbody>' + rrRows.join('') + '</tbody></table></div>' +
+      '<p>These are not records. Purpose-built solvers and published designs do better at some sizes, and are the right tool for a championship. For a club event of four or five rounds, a quick generator is enough at every size in the table. For a longer event with fewer than 40 players, expect a few repeat pairings or look for a published design.</p>' +
+      '<h2>Two more things worth balancing</h2><ul><li>Starting seats. In riichi and MCR the East seat matters, so a fair schedule spreads East, South, West and North across each player\'s day. The generator does this after it has fixed who sits together.</li><li>Tables. If one table is by the door or has the worst set, try not to send the same person there every round.</li></ul>' +
+      '<h2>When the numbers will not divide by four</h2><p>Most rule sets want full tables, so organisers keep substitutes on standby. For social play, tables of three are the simpler answer. See <a href="' + BASE + 'guides/mahjong-group-not-a-multiple-of-four/">what to do when the group is not a multiple of four</a>.</p><p>Ready-made charts: ' + link(16, 5) + ', ' + link(24, 5) + ', ' + link(32, 8) + ', ' + link(40, 8) + '.</p>',
+  };
+  const list = [g1, g2, g3, g4];
   const index = {
     path: 'guides/', date, title: 'Guides to running mahjong tables', desc: 'Short guides for people who organise mahjong and mah jongg groups: rotating players, uneven numbers, and the tournament movement.',
     body: '<ul>' + list.map((g) => '<li><a href="' + BASE + g.path + '">' + esc(g.title) + '</a><br>' + esc(g.desc) + '</li>').join('') + '</ul>',
   };
-  return [index, g1, g2, g3];
+  return [index, g1, g2, g3, g4];
 };

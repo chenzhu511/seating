@@ -23,7 +23,7 @@ const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 const nameOf = (i) => 'Player ' + (i + 1);
 const seedFor = (p, r) => (p * 1000 + r) >>> 0;
 
-const PRESETS = [[8,3],[10,3],[11,3],[12,3],[12,4],[13,4],[14,4],[15,4],[16,4],[16,5],[20,4],[20,5],[24,4],[24,6],[28,5],[28,6],[32,4],[32,6],[40,6],[48,6],[64,8]];
+const PRESETS = [[8,3],[9,3],[10,3],[11,3],[12,3],[12,4],[13,4],[14,4],[15,4],[16,4],[16,5],[17,4],[18,4],[19,4],[20,4],[20,5],[24,4],[24,5],[24,6],[28,5],[28,6],[32,4],[32,6],[32,8],[36,6],[40,6],[40,8],[48,6],[64,8]];
 const slug = (p, r) => p + '-players-' + r + '-rounds';
 const sizeWords = (s) => {
   const full = s.sizes.filter((x) => x === 4).length, small = s.sizes.length - full;
@@ -61,10 +61,10 @@ const urls = [];
 
 // Home
 write('index.html', page({
-  title: 'Mahjong Table Rotation Generator: free seating charts for clubs and tournaments',
-  desc: 'Free mahjong and mah jongg seating rotation generator. Enter players and rounds, get a printable chart of who sits where each round, with few repeat pairings, tables of three when needed, and player cards.',
+  title: 'Mahjong & Mah Jongg Table Rotation Generator: free seating charts',
+  desc: 'Free table rotation generator for mahjong and mah jongg groups, clubs and tournaments. Enter players and rounds, get a printable round robin seating chart with few repeat pairings, tables of three when needed, and player cards.',
   canon: SITE, h1: 'Mahjong table rotation generator',
-  lede: 'Tell it how many players and how many rounds. It works out who sits at which table each round, keeps repeat pairings as low as it can, and handles groups that are not a multiple of four. Print the chart, or hand each player a card.',
+  lede: 'Tell it how many players and how many rounds. It works out a round robin style rotation: who sits at which table each round, with repeat pairings as low as it can get them, for American mah jongg, riichi or any other style. Groups that are not a multiple of four are fine. Print the chart, or hand each player a card.',
   init: { p: 16, r: 4, seed: seedFor(16, 4) },
   extra: '<h2>Who this is for</h2><p>Mah jongg groups with two or three tables who want to mix so the same four do not always play together. Clubs running a social afternoon. Directors setting up a small tournament who need a rotation that is fair and easy to follow.</p><p>Three ways to hand it out: print the chart by round and post it on the wall, print the player cards and cut them apart, or copy the link and let people find their own name on their phone.</p>',
   faq: faqHtml,
@@ -91,9 +91,11 @@ for (const [p, r] of PRESETS) {
     extra += '<p>' + p + ' is not a multiple of four, so this chart uses ' + tablesText + ' and nobody waits. If you would rather keep every table at four, choose "Keep full tables" above: ' + plural(so.byesPerRound, 'player sits', 'players sit') + ' out each round, taking turns.</p>';
   }
   extra += '<p>Change the numbers above to fit your event, or add your players\' names and the chart will use them.</p>';
-  const title = p + ' player mahjong rotation chart: ' + tablesText + ', ' + plural(r, 'round', 'rounds');
+  const title = p + ' player mah jongg rotation chart: ' + tablesText + ', ' + plural(r, 'round', 'rounds');
+  const near = PRESETS.filter(([q, x]) => !(q === p && x === r) && Math.abs(q - p) <= 4).slice(0, 8);
+  extra += '<h2>Nearby sizes</h2><p>' + near.map(([q, x]) => '<a href="' + BASE + 'charts/' + slug(q, x) + '/">' + q + ' players, ' + x + ' rounds</a>').join(' · ') + '</p><p>Not sure how to rotate? Read <a href="' + BASE + 'guides/how-to-rotate-players-between-mahjong-tables/">how to rotate players between mahjong tables</a>' + (p % 4 ? ' or <a href="' + BASE + 'guides/mahjong-group-not-a-multiple-of-four/">what to do when the group is not a multiple of four</a>' : '') + '.</p>';
   write('charts/' + slug(p, r) + '/index.html', page({
-    title, desc: 'Printable seating rotation for ' + p + ' mahjong players over ' + plural(r, 'round', 'rounds') + ' (' + tablesText + '). ' + d.verdict + ' Free, with player cards.',
+    title, desc: 'Printable table rotation for ' + p + ' mahjong or mah jongg players over ' + plural(r, 'round', 'rounds') + ' (' + tablesText + '). ' + d.verdict + ' Free, with player cards.',
     canon: SITE + 'charts/' + slug(p, r) + '/', h1: p + ' player mahjong rotation chart, ' + plural(r, 'round', 'rounds'),
     lede: 'A ready-to-print seating chart for ' + p + ' players at ' + tablesText + ' over ' + plural(r, 'round', 'rounds') + '. ' + d.verdict,
     init: { p, r, seed }, extra, faq: '',
