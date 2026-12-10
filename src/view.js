@@ -63,7 +63,7 @@ function renderCards(s, nameOf, match, q) {
   let html = '<p class="hint no-print">One card per player. Print this view and cut the cards apart, or have players look themselves up on their phone.</p><div class="cards">';
   for (let p = 0; p < s.players; p++) {
     if (q && match && !match(p)) continue;
-    html += '<div class="card"><div class="cname">' + esc(nameOf(p)) + '</div><ol>' + where[p].map((w) => '<li>' + esc(w) + '</li>').join('') + '</ol></div>';
+    html += '<div class="card"><div class="cname">' + esc(nameOf(p)) + '</div><ul>' + where[p].map((w, r) => '<li><span class="rn">Round ' + (r + 1) + '</span> ' + esc(w) + '</li>').join('') + '</ul></div>';
   }
   return html + '</div>';
 }
