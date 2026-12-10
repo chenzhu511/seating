@@ -89,7 +89,7 @@ function generateSchedule(opts) {
     const byeCount = new Int16Array(N);
     const seatCount = Array.from({ length: N }, () => new Int16Array(8));
     rounds = [];
-    const pairCost = (a, b) => { const m = meet[a][b]; return m * m * 4 + m; };
+    const pairCost = (a, b) => { const m = meet[a][b]; return m * m * m * 4 + m; };
     const tableCost = (tb) => { let c = 0; for (let i = 0; i < tb.length; i++) for (let j = i + 1; j < tb.length; j++) c += pairCost(tb[i], tb[j]); return c; };
     const costAgainst = (p, tb, skip) => { let c = 0; for (let i = 0; i < tb.length; i++) if (i !== skip) c += pairCost(p, tb[i]); return c; };
     const seated = N - nByes;
@@ -142,8 +142,8 @@ function generateSchedule(opts) {
         const i1 = Math.floor(rnd() * A.length), i2 = Math.floor(rnd() * B.length);
         const a = A[i1], b = B[i2];
         let delta = 0, dRep = 0;
-        for (let k = 0; k < A.length; k++) if (k !== i1) { const x = A[k]; const m1 = meet[a][x], m2 = meet[b][x]; delta += -(2 * m1 - 1) + (2 * m2 + 1); if (m1 > 1) dRep--; if (m2 >= 1) dRep++; }
-        for (let k = 0; k < B.length; k++) if (k !== i2) { const y = B[k]; const m1 = meet[b][y], m2 = meet[a][y]; delta += -(2 * m1 - 1) + (2 * m2 + 1); if (m1 > 1) dRep--; if (m2 >= 1) dRep++; }
+        for (let k = 0; k < A.length; k++) if (k !== i1) { const x = A[k]; const m1 = meet[a][x], m2 = meet[b][x]; delta += -(3 * m1 * m1 - 3 * m1 + 1) + (3 * m2 * m2 + 3 * m2 + 1); if (m1 > 1) dRep--; if (m2 >= 1) dRep++; }
+        for (let k = 0; k < B.length; k++) if (k !== i2) { const y = B[k]; const m1 = meet[b][y], m2 = meet[a][y]; delta += -(3 * m1 * m1 - 3 * m1 + 1) + (3 * m2 * m2 + 3 * m2 + 1); if (m1 > 1) dRep--; if (m2 >= 1) dRep++; }
         if (delta < 0 || (delta === 0 && rnd() < 0.5) || (delta > 0 && rnd() < Math.exp(-delta / temp) * 0.2)) {
           for (let k = 0; k < A.length; k++) if (k !== i1) { const x = A[k]; meet[a][x]--; meet[x][a]--; meet[b][x]++; meet[x][b]++; }
           for (let k = 0; k < B.length; k++) if (k !== i2) { const y = B[k]; meet[b][y]--; meet[y][b]--; meet[a][y]++; meet[y][a]++; }
